@@ -1,33 +1,31 @@
 import { config } from "dotenv";
-import { drizzle } from "drizzle-orm/postgres-js";
-import { migrate } from "drizzle-orm/postgres-js/migrator";
-import postgres from "postgres";
+import { drizzle } from "drizzle-orm/neon-http";
+import { migrate } from "drizzle-orm/neon-http/migrator";
+import { neon } from "@neondatabase/serverless";
 
-config({
-  path: ".env.local",
-});
+config({ path: ".env.local" });
 
 const runMigrate = async () => {
-  if (!process.env.POSTGRES_URL) {
-    console.log("⏭️  POSTGRES_URL not defined, skipping migrations");
-    process.exit(0);
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    console.error("❌ DATABASE_URL missing from .env.local");
+    process.exit(1);
   }
 
-  const connection = postgres(process.env.POSTGRES_URL, { max: 1 });
-  const db = drizzle(connection);
+  console.log("⏳ Connecting to Neon HTTP API...");
+  const db = drizzle(neon(url));
 
-  console.log("⏳ Running migrations...");
-
-  const start = Date.now();
-  await migrate(db, { migrationsFolder: "./lib/db/migrations" });
-  const end = Date.now();
-
-  console.log("✅ Migrations completed in", end - start, "ms");
-  process.exit(0);
+  try {
+    console.log("⏳ Running migrations...");
+    const start = Date.now();
+    await migrate(db, { migrationsFolder: "./lib/db/migrations" });
+    console.log(`✅ Migrations completed in ${Date.now() - start}ms`);
+    process.exit(0);
+  } catch (err) {
+    console.error("❌ Migration failed:");
+    console.error(err);
+    process.exit(1);
+  }
 };
 
-runMigrate().catch((err) => {
-  console.error("❌ Migration failed");
-  console.error(err);
-  process.exit(1);
-});
+runMigrate();

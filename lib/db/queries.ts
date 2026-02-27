@@ -12,8 +12,8 @@ import {
   lt,
   type SQL,
 } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+import { drizzle } from "drizzle-orm/neon-http";
+import { neon } from "@neondatabase/serverless";
 import type { ArtifactKind } from "@/components/artifact";
 import type { VisibilityType } from "@/components/visibility-selector";
 import { ChatSDKError } from "../errors";
@@ -38,7 +38,7 @@ import { generateHashedPassword } from "./utils";
 // https://authjs.dev/reference/adapter/drizzle
 
 // biome-ignore lint: Forbidden non-null assertion.
-const client = postgres(process.env.POSTGRES_URL!);
+const client = neon(process.env.DATABASE_URL!);
 const db = drizzle(client);
 
 export async function getUser(email: string): Promise<User[]> {
@@ -72,6 +72,8 @@ export async function createGuestUser() {
       email: user.email,
     });
   } catch (_error) {
+    console.error("DEBUG: Database error in createGuestUser:", JSON.stringify(_error, null, 2));
+    console.error("DEBUG: Full error:", _error);
     throw new ChatSDKError(
       "bad_request:database",
       "Failed to create guest user"

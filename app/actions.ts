@@ -1,0 +1,13 @@
+"use server";
+
+import { neon } from "@neondatabase/serverless";
+
+export async function getData() {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL is not defined");
+  }
+  const sql = neon(url);
+  const data = await sql`SELECT 1 as ok`;
+  return data;
+}

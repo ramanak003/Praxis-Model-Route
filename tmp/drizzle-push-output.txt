@@ -1,0 +1,37 @@
+﻿No config path provided, using default 'drizzle.config.ts'
+Reading config file 'C:\Users\thekk\Praxis-Model-Route\drizzle.config.ts'
+Using 'postgres' driver for database querying
+[Γú╖] Pulling schema from database...
+node.exe : Error: 
+getaddrinfo ENOTFOUND e
+p-blue-breeze-aipxlu5r.
+c-4.us-east-1.aws.neon.
+tech
+At C:\nvm4w\nodejs\npx.
+ps1:29 char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Error: getadd   
+ ri...1.aws.neon.te    
+ch:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+    at GetAddrInfoReqWr
+ap.onlookupall [as 
+oncomplete] 
+(node:dns:120:26) {
+  errno: -3008,
+  code: 'ENOTFOUND',
+  syscall: 
+'getaddrinfo',
+  hostname: 'ep-blue-br
+eeze-aipxlu5r.c-4.us-ea
+st-1.aws.neon.tech'
+}

@@ -1,0 +1,49 @@
+﻿Testing Drizzle + Neon 1.x compatibility...
+node.exe : Γ¥î Drizzle 
+Query Failed:
+At C:\nvm4w\nodejs\npx.
+ps1:29 char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Γ¥î Drizzle Q   
+ uery Failed::Strin    
+g) [], RemoteExcep    
+tion
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Error Message: Failed 
+query: select "id", 
+"email", "password" 
+from "User" limit $1
+params: 1
+Stack: Error: Failed 
+query: select "id", 
+"email", "password" 
+from "User" limit $1
+params: 1
+    at NeonHttpPrepared
+Query.queryWithCache (C
+:\Users\thekk\Praxis-Mo
+del-Route\node_modules\
+src\pg-core\session.ts:
+73:11)
+    at process.processT
+icksAndRejections (node
+:internal/process/task_
+queues:105:5)
+    at async NeonHttpPr
+eparedQuery.execute (C:
+\Users\thekk\Praxis-Mod
+el-Route\node_modules\s
+rc\neon-http\session.ts
+:83:18)
+    at async test (C:\U
+sers\thekk\Praxis-Model
+-Route\tmp\test-drizzle
+-neon-latest.ts:21:20)
